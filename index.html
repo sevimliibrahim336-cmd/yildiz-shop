@@ -1,0 +1,53 @@
+<!doctype html>
+<html lang="tr">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#5b35d5"><title>YILDIZ SHOP | Alışverişin yeni yıldızı</title>
+<style>
+:root{--purple:#5b35d5;--ink:#202033;--muted:#77778b;--line:#eeeef4;--bg:#f6f6fb;--orange:#ff8a24}*{box-sizing:border-box}body{margin:0;font-family:Arial,Helvetica,sans-serif;color:var(--ink);background:var(--bg)}button,input{font:inherit}button{cursor:pointer}.top{background:#38208c;color:#fff;text-align:center;padding:8px;font-size:12px}.header{background:#fff;position:sticky;top:0;z-index:5;box-shadow:0 2px 12px #18102a0c}.head{max-width:1200px;margin:auto;padding:15px 18px;display:flex;align-items:center;gap:22px}.logo{font-size:25px;font-weight:900;color:var(--purple);white-space:nowrap;letter-spacing:-1px}.logo span{color:var(--orange)}.search{display:flex;flex:1;background:#f3f2f8;border:1px solid #e8e5f2;border-radius:10px;overflow:hidden}.search input{border:0;background:transparent;padding:13px;width:100%;outline:0}.search button{border:0;background:var(--purple);color:white;padding:0 18px}.head-actions{display:flex;gap:15px;align-items:center}.action{border:0;background:white;color:var(--ink);font-weight:700}.cart-count{background:var(--orange);color:white;border-radius:20px;padding:2px 7px;font-size:12px}.nav{border-top:1px solid var(--line);display:flex;gap:24px;overflow:auto;max-width:1200px;margin:auto;padding:12px 18px;white-space:nowrap}.nav a{font-size:13px;color:#444;text-decoration:none}.wrap{max-width:1200px;margin:22px auto;padding:0 18px}.hero{background:linear-gradient(115deg,#4c2db7,#8868ef);color:#fff;border-radius:18px;padding:36px;display:flex;justify-content:space-between;align-items:center;min-height:210px;overflow:hidden}.hero h1{font-size:34px;margin:0 0 10px}.hero p{margin:0 0 20px;color:#eee;font-size:15px}.hero button{border:0;border-radius:9px;padding:12px 20px;background:#fff;color:var(--purple);font-weight:800}.hero-art{font-size:92px;filter:drop-shadow(0 10px 12px #26105a55)}.section-title{display:flex;align-items:center;justify-content:space-between;margin:28px 0 14px}.section-title h2{font-size:21px;margin:0}.section-title small{color:var(--muted)}.categories{display:grid;grid-template-columns:repeat(6,1fr);gap:12px}.cat{background:white;border:1px solid var(--line);border-radius:13px;padding:16px 8px;text-align:center;font-size:13px;font-weight:700}.cat b{display:block;font-size:27px;margin-bottom:8px}.toolbar{display:flex;gap:10px;align-items:center;flex-wrap:wrap;margin-bottom:14px}.toolbar select{padding:9px;border:1px solid var(--line);border-radius:8px;background:#fff}.products{display:grid;grid-template-columns:repeat(4,1fr);gap:14px}.product{background:white;border:1px solid var(--line);border-radius:13px;overflow:hidden;position:relative}.photo{height:170px;background:#f0eef8;display:grid;place-items:center;font-size:65px}.product-info{padding:13px}.product-name{font-size:14px;min-height:36px;line-height:1.35}.price{font-size:19px;font-weight:900;margin:9px 0 3px}.old{font-size:12px;color:#999;text-decoration:line-through}.rating{font-size:12px;color:#d88916}.add{width:100%;border:0;background:var(--purple);color:#fff;border-radius:8px;padding:10px;margin-top:10px;font-weight:700}.tag{position:absolute;top:10px;left:10px;background:#ffeddb;color:#a94e00;padding:5px 8px;border-radius:6px;font-size:11px;font-weight:800}.empty{grid-column:1/-1;background:white;padding:30px;text-align:center;border-radius:12px;color:var(--muted)}footer{margin-top:40px;background:#211747;color:#ddd;padding:30px 18px}.foot{max-width:1200px;margin:auto;display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap}.foot strong{color:white}.note{font-size:12px;color:#aaa;margin-top:15px}.toast{position:fixed;bottom:18px;left:50%;transform:translateX(-50%);background:#222;color:white;padding:12px 18px;border-radius:9px;display:none;z-index:9}
+@media(max-width:800px){.head{gap:10px;flex-wrap:wrap}.logo{font-size:22px}.search{order:3;flex-basis:100%}.head-actions{margin-left:auto}.hero{padding:25px;min-height:180px}.hero h1{font-size:26px}.hero-art{font-size:65px}.categories{grid-template-columns:repeat(3,1fr)}.products{grid-template-columns:repeat(2,1fr)}.photo{height:145px}}
+@media(max-width:390px){.products{gap:8px}.product-info{padding:10px}.photo{height:125px}.hero-art{font-size:48px}}
+</style>
+</head>
+<body>
+<div class="top">YILDIZ SHOP'a hoş geldin · Yeni sezon fırsatlarını keşfet!</div>
+<header class="header"><div class="head">
+ <div class="logo">YILDIZ<span>✦</span>SHOP</div>
+ <form class="search" id="searchForm"><input id="searchInput" placeholder="Ürün, marka veya kategori ara..." aria-label="Ürün ara"><button>ARA</button></form>
+ <div class="head-actions"><button class="action" onclick="alert('Üyelik ve giriş sistemi sunucu bağlantısı tamamlandığında açılacak.')">♙ Hesabım</button><button class="action" onclick="showCart()">🛒 Sepet <span class="cart-count" id="cartCount">0</span></button></div>
+</div><nav class="nav"><a href="#home">Ana Sayfa</a><a href="#categories">Kategoriler</a><a href="#products">Çok Satanlar</a><a href="#products">Elektronik</a><a href="#products">Moda</a><a href="#products">Ev & Yaşam</a><a href="#products">Kozmetik</a></nav></header>
+<main class="wrap" id="home">
+<section class="hero"><div><h1>Aradığın her şey<br>YILDIZ SHOP'ta!</h1><p>Binlerce ürünü keşfet, fırsatları kaçırma.</p><button onclick="document.getElementById('products').scrollIntoView({behavior:'smooth'})">ALIŞVERİŞE BAŞLA →</button></div><div class="hero-art">🛍️</div></section>
+<div class="section-title" id="categories"><h2>Kategorileri keşfet</h2><small>İhtiyacın olan her şey</small></div>
+<div class="categories">
+ <button class="cat" onclick="filterCategory('Elektronik')"><b>📱</b>Elektronik</button><button class="cat" onclick="filterCategory('Moda')"><b>👕</b>Moda</button><button class="cat" onclick="filterCategory('Ev & Yaşam')"><b>🏠</b>Ev & Yaşam</button><button class="cat" onclick="filterCategory('Kozmetik')"><b>💄</b>Kozmetik</button><button class="cat" onclick="filterCategory('Spor')"><b>⚽</b>Spor</button><button class="cat" onclick="filterCategory('Aksesuar')"><b>⌚</b>Aksesuar</button>
+</div>
+<div class="section-title" id="products"><h2>Öne çıkan ürünler</h2><small id="resultCount">Ürünleri keşfet</small></div>
+<div class="toolbar"><select id="sortSelect" onchange="renderProducts()"><option value="default">Önerilen sıralama</option><option value="low">Fiyat: artan</option><option value="high">Fiyat: azalan</option></select><button class="action" onclick="filterCategory('Tümü')">Tüm ürünler</button></div>
+<div class="products" id="productGrid"></div>
+</main>
+<footer><div class="foot"><div><strong>YILDIZ SHOP</strong><p>Alışverişin yeni yıldızı.</p></div><div><strong>Müşteri hizmetleri</strong><p>Yardım merkezi · İade ve değişim</p></div><div><strong>Kurumsal</strong><p>Hakkımızda · Satıcı başvurusu</p></div></div><div class="foot note">© 2026 YILDIZ SHOP. Bu ilk web arayüzüdür. Gerçek sipariş, ödeme, üyelik ve satıcı işlemleri için güvenli sunucu/API bağlantısı kurulmalıdır.</div></footer>
+<div class="toast" id="toast"></div>
+<script>
+// Başlangıç kataloğu. Gerçek katalog için sunucu /api/products uç noktası bağlanmalıdır.
+const products=[
+{id:1,name:'Kablosuz Bluetooth Kulaklık',category:'Elektronik',price:899,old:1199,emoji:'🎧',rating:'⭐ 4.8',tag:'ÇOK SATAN'},
+{id:2,name:'Akıllı Saat',category:'Elektronik',price:1499,old:1899,emoji:'⌚',rating:'⭐ 4.7',tag:'FIRSAT'},
+{id:3,name:'Günlük Spor Ayakkabı',category:'Moda',price:1299,old:1599,emoji:'👟',rating:'⭐ 4.9',tag:'POPÜLER'},
+{id:4,name:'Kadın Omuz Çantası',category:'Moda',price:799,old:999,emoji:'👜',rating:'⭐ 4.6',tag:''},
+{id:5,name:'Dekoratif Masa Lambası',category:'Ev & Yaşam',price:549,old:699,emoji:'💡',rating:'⭐ 4.5',tag:''},
+{id:6,name:'Cilt Bakım Seti',category:'Kozmetik',price:679,old:849,emoji:'🧴',rating:'⭐ 4.8',tag:'YENİ'},
+{id:7,name:'Yoga Egzersiz Matı',category:'Spor',price:399,old:499,emoji:'🧘',rating:'⭐ 4.6',tag:''},
+{id:8,name:'Güneş Gözlüğü',category:'Aksesuar',price:459,old:599,emoji:'🕶️',rating:'⭐ 4.7',tag:''}
+];
+let cart=[];let activeCategory='Tümü';let searchTerm='';
+const money=n=>new Intl.NumberFormat('tr-TR',{style:'currency',currency:'TRY',maximumFractionDigits:0}).format(n);
+function renderProducts(){let list=products.filter(p=>(activeCategory==='Tümü'||p.category===activeCategory)&&(`${p.name} ${p.category}`).toLocaleLowerCase('tr').includes(searchTerm));const sort=document.getElementById('sortSelect').value;if(sort==='low')list.sort((a,b)=>a.price-b.price);if(sort==='high')list.sort((a,b)=>b.price-a.price);document.getElementById('resultCount').textContent=list.length+' ürün gösteriliyor';document.getElementById('productGrid').innerHTML=list.length?list.map(p=>`<article class="product"><div class="photo">${p.emoji}</div>${p.tag?`<span class="tag">${p.tag}</span>`:''}<div class="product-info"><div class="product-name">${p.name}</div><div class="rating">${p.rating}</div><div class="price">${money(p.price)}</div><div class="old">${money(p.old)}</div><button class="add" onclick="addToCart(${p.id})">Sepete ekle</button></div></article>`).join(''):'<div class="empty">Aradığın kriterlere uygun ürün bulunamadı.</div>'}
+function filterCategory(cat){activeCategory=cat;renderProducts();document.getElementById('products').scrollIntoView({behavior:'smooth'});}
+function addToCart(id){const p=products.find(x=>x.id===id);const item=cart.find(x=>x.id===id);if(item)item.qty++;else cart.push({...p,qty:1});document.getElementById('cartCount').textContent=cart.reduce((s,x)=>s+x.qty,0);toast(p.name+' sepete eklendi');}
+function showCart(){if(!cart.length){alert('Sepetiniz şu anda boş.');return;}const total=cart.reduce((s,x)=>s+x.price*x.qty,0);alert('SEPETİNİZ\n\n'+cart.map(x=>x.name+' × '+x.qty+' — '+money(x.price*x.qty)).join('\n')+'\n\nToplam: '+money(total)+'\n\nNot: Bu başlangıç sürümünde ödeme alınmaz.');}
+function toast(msg){const el=document.getElementById('toast');el.textContent=msg;el.style.display='block';setTimeout(()=>el.style.display='none',1900)}
+document.getElementById('searchForm').addEventListener('submit',e=>{e.preventDefault();searchTerm=document.getElementById('searchInput').value.trim().toLocaleLowerCase('tr');activeCategory='Tümü';renderProducts();document.getElementById('products').scrollIntoView({behavior:'smooth'});});
+renderProducts();
+</script>
+</body></html>
