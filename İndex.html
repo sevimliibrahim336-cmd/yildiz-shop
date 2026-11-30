@@ -1,0 +1,195 @@
+
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#5b35d5">
+<title>YILDIZ SHOP - Uluslararası Pazaryeri</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;font-family:Arial,sans-serif;background:#f5f5fa;color:#202033}
+header{background:#5b35d5;color:white;padding:18px;text-align:center}
+header h1{margin:0;font-size:28px}
+nav{display:flex;justify-content:center;gap:18px;flex-wrap:wrap;background:white;padding:14px}
+nav a{color:#5b35d5;text-decoration:none;font-weight:bold}
+.hero{background:linear-gradient(120deg,#5b35d5,#a34ce8);color:white;text-align:center;padding:35px 15px}
+.hero h2{font-size:30px}
+.search{display:flex;max-width:600px;margin:20px auto}
+.search input{flex:1;min-width:0;padding:14px;border:0;border-radius:8px 0 0 8px}
+button{cursor:pointer}
+.search button{background:#ffbf35;border:0;padding:14px;border-radius:0 8px 8px 0}
+.stats{display:flex;justify-content:center;gap:35px;flex-wrap:wrap;margin-top:22px}
+.container{max-width:1200px;margin:auto;padding:20px}
+.categories{display:flex;gap:9px;overflow-x:auto;padding:12px 0}
+.categories button{border:0;background:white;padding:13px 18px;border-radius:20px;white-space:nowrap}
+.products{display:grid;grid-template-columns:repeat(auto-fit,minmax(155px,1fr));gap:15px}
+.product{background:white;border-radius:12px;padding:12px;box-shadow:0 2px 8px #ddd}
+.product img{width:100%;height:145px;object-fit:contain}
+.price{font-weight:bold;color:#5b35d5;font-size:19px}
+.product button,.mainbtn{background:#5b35d5;color:white;border:0;padding:11px;border-radius:7px;width:100%}
+.status{background:white;padding:25px;border-radius:12px;text-align:center}
+.pages{display:flex;justify-content:center;gap:10px;margin:25px}
+.pages button{padding:10px 18px;border:0;border-radius:7px;background:#5b35d5;color:white}
+footer{background:#202033;color:white;text-align:center;padding:25px}
+</style>
+</head>
+<body>
+
+<header>
+<h1>⭐ YILDIZ SHOP</h1>
+<p>Uluslararası Alışveriş Pazaryeri</p>
+</header>
+
+<nav>
+<a href="#">Ana Sayfa</a>
+<a href="#kategoriler">Kategoriler</a>
+<a href="#urunler">Ürünler</a>
+<a href="#hesap">Hesabım</a>
+<a href="#sepet">🛒 Sepet (<span id="count">0</span>)</a>
+</nav>
+
+<section class="hero">
+<h2>Alışverişin Yeni Yıldızı!</h2>
+<p>200.000+ ürün kapasiteli uluslararası alışveriş platformu</p>
+<div class="search">
+<input id="search" placeholder="200.000+ ürün arasında ara...">
+<button onclick="loadProducts(1)">ARA</button>
+</div>
+<div class="stats">
+<div><strong>200.000+</strong><br>Ürün kapasitesi</div>
+<div><strong>Uluslararası</strong><br>Alışveriş</div>
+<div><strong>7/24</strong><br>Online mağaza</div>
+</div>
+</section>
+
+<main class="container">
+<h2 id="kategoriler">Alışveriş Kategorileri</h2>
+<div class="categories" id="categories">
+<button onclick="setCategory('')">Tümü</button>
+<button onclick="setCategory('Elektronik')">Elektronik</button>
+<button onclick="setCategory('Moda')">Moda</button>
+<button onclick="setCategory('Kozmetik')">Kozmetik</button>
+<button onclick="setCategory('Ev ve Yaşam')">Ev ve Yaşam</button>
+<button onclick="setCategory('Spor')">Spor</button>
+<button onclick="setCategory('Aksesuar')">Aksesuar</button>
+<button onclick="setCategory('Oyuncak')">Oyuncak</button>
+<button onclick="setCategory('Otomotiv')">Otomotiv</button>
+<button onclick="setCategory('Evcil Hayvan')">Evcil Hayvan</button>
+</div>
+
+<h2 id="urunler">Ürün Kataloğu</h2>
+<p id="total">Katalog bağlantısı bekleniyor.</p>
+<div id="products" class="products">
+<div class="status">
+<h3>⭐ YILDIZ SHOP</h3>
+<p>200.000 ürünlük katalog altyapısı hazır.</p>
+<p>Gerçek ürünleri göstermek için tedarikçi veri tabanı bağlantısı gerekiyor.</p>
+</div>
+</div>
+<div class="pages">
+<button onclick="loadProducts(page-1)">Önceki</button>
+<span id="pageInfo">Sayfa 1</span>
+<button onclick="loadProducts(page+1)">Sonraki</button>
+</div>
+</main>
+
+<section class="container" id="hesap">
+<h2>Müşteri Hesabı</h2>
+<p>Üyelik sistemi sunucu bağlantısıyla etkinleştirilecektir.</p>
+</section>
+
+<section class="container" id="sepet">
+<h2>Alışveriş Sepetim</h2>
+<div id="cart">Sepetiniz boş.</div>
+</section>
+
+<footer>
+<h2>⭐ YILDIZ SHOP</h2>
+<p>Uluslararası alışverişin yeni adresi.</p>
+<p>© 2026 YILDIZ SHOP</p>
+</footer>
+
+<script>
+const API_BASE="/api";
+let page=1;
+let category="";
+let cart=JSON.parse(localStorage.getItem("yildiz_cart")||"[]");
+
+function updateCart(){
+document.getElementById("count").textContent=cart.length;
+document.getElementById("cart").innerHTML=cart.length
+?cart.map(p=>`<p>${p.name} - ${p.price} ${p.currency}</p>`).join("")
+:"Sepetiniz boş.";
+localStorage.setItem("yildiz_cart",JSON.stringify(cart));
+}
+
+function addCart(product){
+cart.push(product);
+updateCart();
+alert("Ürün sepete eklendi.");
+}
+
+function setCategory(value){
+category=value;
+loadProducts(1);
+}
+
+async function loadProducts(nextPage){
+if(nextPage<1)return;
+page=nextPage;
+const box=document.getElementById("products");
+box.innerHTML='<div class="status">Ürünler yükleniyor...</div>';
+
+const params=new URLSearchParams({
+page:String(page),
+limit:"40",
+search:document.getElementById("search").value,
+category:category
+});
+
+try{
+const response=await fetch(API_BASE+"/products?"+params);
+if(!response.ok)throw new Error("API bağlantısı kurulamadı");
+const data=await response.json();
+
+document.getElementById("total").textContent=
+"Toplam ürün: "+Number(data.total).toLocaleString("tr-TR");
+
+if(!Array.isArray(data.items)||data.items.length===0){
+box.innerHTML='<div class="status">Bu aramada ürün bulunamadı.</div>';
+}else{
+box.innerHTML="";
+data.items.forEach(p=>{
+const card=document.createElement("div");
+card.className="product";
+const img=document.createElement("img");
+img.src=p.image||"";
+img.alt=p.name;
+img.loading="lazy";
+const name=document.createElement("h3");
+name.textContent=p.name;
+const price=document.createElement("div");
+price.className="price";
+price.textContent=Number(p.price).toLocaleString("tr-TR")+" "+p.currency;
+const btn=document.createElement("button");
+btn.textContent="Sepete Ekle";
+btn.onclick=()=>addCart(p);
+card.append(img,name,price,btn);
+box.append(card);
+});
+}
+document.getElementById("pageInfo").textContent="Sayfa "+page;
+}catch(error){
+box.innerHTML=`
+<div class="status">
+<h3>Ürün kataloğu henüz bağlanmadı.</h3>
+<p>200.000 ürünlük gerçek katalog için sunucu, ürün veri tabanı ve tedarikçi entegrasyonu gerekiyor.</p>
+</div>`;
+}
+}
+
+updateCart();
+</script>
+</body>
+</html>
